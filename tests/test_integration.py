@@ -228,6 +228,13 @@ async def test_unreachable_phone_is_reported(hass, phone):
         await entry.runtime_data.async_test_notification()
 
 
+async def test_test_notification_is_sent_like_a_reminder(hass, phone):
+    entry = await add(hass, entry_for())
+    await entry.runtime_data.async_test_notification()
+    sent = phone.calls[-1].data
+    assert sent["data"]["push"] == {"interruption-level": "time-sensitive"}
+
+
 async def test_users_only_signal_for_themselves(hass, phone):
     people = {}
     for name in ("a", "b"):

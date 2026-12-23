@@ -45,6 +45,12 @@ _LOGGER = logging.getLogger(__name__)
 
 ACTION_PREFIX = "AUTOAUTOPARK_"
 EXCLUSION_RADIUS_M = 150
+# Has to come through while Driving Focus is on.
+URGENT = {
+    "push": {"interruption-level": "time-sensitive"},
+    "ttl": 0,
+    "priority": "high",
+}
 GEAR_DRIVE = {"d", "r", "drive", "reverse"}
 GEAR_PARK = {"p", "park"}
 NO_STATE = {"unavailable", "unknown", ""}
@@ -301,10 +307,7 @@ class Manager:
         data: dict[str, Any] = {
             "tag": self._tag(kind),
             "group": "autoautopark",
-            # Has to come through while Driving Focus is on.
-            "push": {"interruption-level": "time-sensitive"},
-            "ttl": 0,
-            "priority": "high",
+            **URGENT,
         }
         answers = {
             "start": (
@@ -337,7 +340,8 @@ class Manager:
     async def async_test_notification(self) -> None:
         """Send a harmless notification."""
         text = TEXTS[self.conf[CONF_LANGUAGE]]
-        await self._notify(text["test"], {"tag": self._tag("test")}, TITLE)
+        # Sent like a real reminder, so that it also shows what a Focus lets through.
+        await self._notify(text["test"], {"tag": self._tag("test"), **URGENT}, TITLE)
         if self.last_error:
             raise HomeAssistantError(self.last_error)
 
