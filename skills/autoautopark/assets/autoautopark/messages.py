@@ -9,6 +9,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "never_failed": "Je locatie was niet bekend, dus deze plek kon niet worden "
         "overgeslagen.",
         "test": "Testmelding: AutoAutoPark kan je bereiken.",
+        "practice": "Oefenrit",
         "open": "Open {provider}",
         "START_DECLINE": "Niet nodig",
         "START_NEVER": "Hier nooit meer vragen",
@@ -22,6 +23,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "stop": "Don't forget to stop your parking session.",
         "never_failed": "Your location was unknown, so this place could not be skipped.",
         "test": "Test notification: AutoAutoPark can reach you.",
+        "practice": "Practice trip",
         "open": "Open {provider}",
         "START_DECLINE": "Not needed",
         "START_NEVER": "Never ask here again",

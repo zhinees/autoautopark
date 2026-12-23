@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 - 2026-12-23
+
+A new button, Practice trip, plays a whole trip with real notifications on the phone. The
+location of the phone and the real parking state are not touched.
+
 ## 0.1.3 - 2026-12-23
 
 The stop reminder and the test notification are critical alerts, because the Driving Focus

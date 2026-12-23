@@ -40,6 +40,7 @@ from .const import (
     provider_url,
 )
 from .messages import TEXTS, TITLE
+from .practice import PracticeTrip
 from .zone_store import ZoneStore
 
 _LOGGER = logging.getLogger(__name__)
@@ -107,6 +108,7 @@ class Manager:
         self._unsub: list[CALLBACK_TYPE] = []
         self._unsub_timer: CALLBACK_TYPE | None = None
         self.engine = self._make_engine(None)
+        self.practice = PracticeTrip(hass, _now, self._practice_effects)
 
     def _make_engine(self, memory: eng.Memory | None) -> eng.Engine:
         settings = eng.Settings(
@@ -156,6 +158,7 @@ class Manager:
         for unsub in self._unsub:
             unsub()
         self._unsub.clear()
+        self.practice.async_stop()
         if self._unsub_timer:
             self._unsub_timer()
             self._unsub_timer = None
@@ -184,6 +187,8 @@ class Manager:
 
     async def async_signal(self, signal: eng.Signal) -> None:
         """Handle a signal from the phone."""
+        if signal is eng.Signal.PARKING_APP_OPENED and self.practice.active:
+            return  # Opened from a practice notification.
         await self._apply(signal.value, self.engine.on_signal(signal, _now()))
 
     async def async_confirm(self, started: bool) -> None:
@@ -236,6 +241,8 @@ class Manager:
         try:
             action = eng.Action(name.upper())
         except ValueError:
+            return
+        if await self.practice.async_action(action, session_id.lower()):
             return
         m = self.engine.m
         if session_id.lower() not in {s.id for s in (m.session, m.closing) if s}:
@@ -315,11 +322,29 @@ class Manager:
     def _stop_urgency(self) -> dict[str, Any]:
         return CRITICAL if self.conf.get(CONF_STOP_CRITICAL, True) else URGENT
 
-    async def _send_reminder(self, effect: eng.Notify) -> None:
+    async def async_practice(self) -> None:
+        """Start a practice trip, unless something real is going on."""
+        m = self.engine.m
+        if (m.session and m.session.status in eng.LIVE) or m.closing:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="practice_while_parking"
+            )
+        await self.practice.async_start()
+
+    async def _practice_effects(self, effects: list[eng.Effect]) -> None:
+        for effect in effects:
+            if isinstance(effect, eng.Notify):
+                await self._send_reminder(effect, practice=True)
+            elif isinstance(effect, eng.ClearNotification):
+                tag = self._tag(f"practice-{effect.kind}")
+                await self._notify("clear_notification", {"tag": tag})
+        self.update_entities()
+
+    async def _send_reminder(self, effect: eng.Notify, practice: bool = False) -> None:
         text = TEXTS[self.conf[CONF_LANGUAGE]]
         kind = effect.kind
         data: dict[str, Any] = {
-            "tag": self._tag(kind),
+            "tag": self._tag(f"practice-{kind}" if practice else kind),
             "group": "autoautopark",
             **(self._stop_urgency if kind == "stop" else URGENT),
         }
@@ -348,6 +373,9 @@ class Manager:
                 }
                 for answer in answers
             ]
+        if practice:
+            await self._notify(f"{text['practice']}: {text[kind]}", data, TITLE)
+            return
         self._shown.add(kind)
         await self._notify(text[kind], data, TITLE)
 

@@ -155,6 +155,9 @@
       },
       "unmute": {
         "name": "Ask again today"
+      },
+      "practice_trip": {
+        "name": "Practice trip"
       }
     }
   },
@@ -164,6 +167,9 @@
     },
     "many_drivers": {
       "message": "Several vehicles match. Add \"vehicle\" to the action data."
+    },
+    "practice_while_parking": {
+      "message": "A parking session may be running. Practise after it has ended."
     }
   },
   "selector": {

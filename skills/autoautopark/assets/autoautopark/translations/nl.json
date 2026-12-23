@@ -155,6 +155,9 @@
       },
       "unmute": {
         "name": "Vandaag weer vragen"
+      },
+      "practice_trip": {
+        "name": "Oefenrit"
       }
     }
   },
@@ -164,6 +167,9 @@
     },
     "many_drivers": {
       "message": "Meerdere auto's komen overeen. Voeg \"vehicle\" toe aan de actiegegevens."
+    },
+    "practice_while_parking": {
+      "message": "Er loopt misschien een parkeeractie. Oefen als die voorbij is."
     }
   },
   "selector": {

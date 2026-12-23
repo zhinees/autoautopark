@@ -25,6 +25,7 @@ async def async_setup_entry(
             ConfirmButton(entry, "confirm_stopped"),
             UnmuteButton(entry, "unmute"),
             TestButton(entry, "test_notification"),
+            PracticeButton(entry, "practice_trip"),
         ]
     )
 
@@ -53,3 +54,13 @@ class TestButton(AutoAutoParkEntity, ButtonEntity):
     async def async_press(self) -> None:
         """Send it."""
         await self.manager.async_test_notification()
+
+
+class PracticeButton(AutoAutoParkEntity, ButtonEntity):
+    """Starts a practice trip with real notifications."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    async def async_press(self) -> None:
+        """Start it."""
+        await self.manager.async_practice()

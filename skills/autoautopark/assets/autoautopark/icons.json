@@ -10,7 +10,8 @@
       "confirm_started": {"default": "mdi:play-circle"},
       "confirm_stopped": {"default": "mdi:stop-circle"},
       "unmute": {"default": "mdi:bell-check"},
-      "test_notification": {"default": "mdi:bell-ring"}
+      "test_notification": {"default": "mdi:bell-ring"},
+      "practice_trip": {"default": "mdi:car-clock"}
     }
   },
   "services": {"signal": {"service": "mdi:car-connected"}, "update_parking_data": {"service": "mdi:map-clock"}}

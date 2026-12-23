@@ -124,6 +124,10 @@ version.
 5. Switch Driving Focus on, lock the phone, and press **Test notification** in Home
    Assistant on another device. It must sound right away, because the stop reminder is
    sent the same way while you drive. If it does not, check **Critical Alerts** above.
+6. Press **Practice trip** on the AutoAutoPark device. After ten seconds you get the
+   parking question. Answer with **Open** or **Already started**, switch Driving Focus on
+   and lock the phone. A minute later the stop reminder must sound. Your real location
+   and parking state are not changed, and nothing is started in the parking app.
 
 ## When Home Assistant is unreachable
 

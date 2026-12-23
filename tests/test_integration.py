@@ -255,6 +255,60 @@ async def test_only_the_stop_reminder_is_critical(hass, phone, options, level):
     assert entry.runtime_data.last_error is None
 
 
+async def test_practice_trip(hass, phone):
+    entry = await add(hass, entry_for())
+    manager = entry.runtime_data
+    before, tracker = manager.engine.m.to_dict(), hass.states.get(TRACKER)
+    buttons = [s.entity_id for s in hass.states.async_all("button")]
+    button = next(b for b in buttons if b.endswith(("practice_trip", "oefenrit")))
+
+    async def press():
+        await hass.services.async_call(
+            "button", "press", {"entity_id": button}, blocking=True
+        )
+
+    await press()
+    await phone.wait(15, 5)
+    assert phone.messages == ["Oefenrit: Wil je parkeren starten?"]
+    await phone.tap("Open Q-Park")
+    await phone.signal("parking_app_opened")
+    await phone.wait(50, 10)
+    assert len(phone.messages) == 1, "time to switch Driving Focus on"
+    await phone.wait(15, 5)
+    assert phone.messages[-1] == "Oefenrit: Vergeet je parkeeractie niet te stoppen."
+    push = phone.calls[-1].data["data"]["push"]
+    assert push["interruption-level"] == "critical"
+    await phone.tap("Herinner mij later")
+    await phone.wait(70, 10)
+    assert len(phone.messages) == 3
+    await phone.tap("Al gestopt")
+    await phone.signal("parking_app_opened")
+    assert not manager.practice.running
+    assert manager.engine.m.to_dict() == before, "the real state is untouched"
+    assert hass.states.get(TRACKER) is tracker
+
+    # Answers that would have lasting effects do not have them here.
+    for answer in ("Hier nooit meer vragen", "Vandaag niet meer"):
+        await press()
+        await phone.wait(15, 5)
+        await phone.tap(answer)
+        assert not manager.practice.running
+    assert manager.exclusions == []
+    assert manager.engine.m.muted_until == 0
+
+    # No answer: it ends by itself.
+    await press()
+    await phone.wait(1900, 100)
+    assert not manager.practice.running
+    assert phone.calls[-1].data["message"] == "clear_notification"
+
+    await phone.wait(200, 50)
+    await drive_and_park(phone)
+    await phone.tap("Open Q-Park")
+    with pytest.raises(HomeAssistantError):
+        await press()
+
+
 async def test_users_only_signal_for_themselves(hass, phone):
     people = {}
     for name in ("a", "b"):
