@@ -45,7 +45,8 @@ Do not use it to start or stop parking, or to look up rates.
 - Home Assistant 2026.10 or later, reachable from the phone when away from home
 - The Companion App on the phone, signed in as the driver's own Home Assistant user
 - `HASS_URL` and `HASS_TOKEN` of an administrator, for discovery and checks
-- For installing files: the config folder on this machine, or HACS
+- For installing files: the config folder on this machine, or the Marketplace
+  (HACS before 2026.11)
 
 If another skill or rule on this machine says who may change Home Assistant, follow it:
 do the read-only steps here and hand over the rest.
@@ -81,7 +82,7 @@ Commands that change something only print a plan. Show the plan to the user, and
 2. Ask which zones to exclude, which parking app they use, and the name of the car.
 3. Ask whether a Home Assistant backup exists from today. If not, have them make one.
 4. Run `install`, show the plan, get a yes, run it with `--yes`. Without a config folder,
-   use HACS as described in `references/install.md`.
+   use the Marketplace as described in `references/install.md`.
 5. Ask the user to restart Home Assistant at a moment that suits them.
 6. The user adds the integration: Settings > Devices & services > Add integration >
    AutoAutoPark. Give them the answers from steps 1 and 2.

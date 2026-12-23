@@ -13,7 +13,14 @@ Backups.
 
 ## 2. Add the files
 
-**HACS**: three dots > Custom repositories > add
+**Marketplace** (Home Assistant 2026.11 and later, formerly HACS):
+
+1. Connect GitHub once: Settings > Devices & services > Marketplace > three dots >
+   Reconfigure. Custom repositories need this.
+2. Settings > Marketplace > **Add from link** > `zhinees/autoautopark` > Add.
+3. Open AutoAutoPark and select **Install**.
+
+**HACS** (Home Assistant 2026.10): three dots > Custom repositories > add
 `https://github.com/zhinees/autoautopark` as Integration > download AutoAutoPark.
 
 **By hand**: copy `custom_components/autoautopark` to the same path in your config
@@ -48,12 +55,13 @@ Or copy `skills/autoautopark` to `~/.hermes/skills/smart-home/autoautopark`. The
 
 ## Update
 
-Through HACS, or run `aap.py install` from the new version, which backs up first. Then
+Through the Marketplace or HACS, or run `aap.py install` from the new version, which backs up first. Then
 restart. Settings, sessions and saved places are kept.
 
 ## Roll back
 
-- HACS: three dots > Redownload > pick the older version. Restart.
+- Marketplace: restore a backup. HACS: three dots > Redownload > pick the older version,
+  then restart.
 - Script: `aap.py rollback --config-dir DIR --yes`. Restart.
 - Last resort: restore the Home Assistant backup from step 0.
 

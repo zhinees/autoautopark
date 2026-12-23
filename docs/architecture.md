@@ -38,7 +38,8 @@ to survive restarts, handle several drivers and be tested becomes unreadable in 
 and every user would have to edit entity names. As an integration it has setup screens,
 its own storage and ordinary tests. The cost is one restart when installing.
 
-The repository therefore has `custom_components/`, which HACS requires, instead of
+The repository therefore has `custom_components/`, which the Marketplace and HACS require,
+instead of
 `home-assistant/packages`. The skill contains a generated copy of the integration, because
 Hermes installs only the folder of the skill. `tools/sync_skill.py` makes it and a test
 checks that it is current.

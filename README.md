@@ -40,7 +40,7 @@ fetch something from the car. Messages are in Dutch or English.
 ## Install
 
 1. Copy `custom_components/autoautopark` to your Home Assistant config folder, or add this
-   repository to HACS. Restart Home Assistant.
+   repository to the Marketplace (HACS before 2026.11). Restart Home Assistant.
 2. Settings > Devices & services > **Add integration** > AutoAutoPark.
 3. Follow [the iPhone steps](apple-shortcuts/README.md).
 
