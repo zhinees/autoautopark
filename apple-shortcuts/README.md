@@ -98,6 +98,10 @@ Shortcuts > **Automation** > **+**. Choose **Run Immediately** each time, and sw
 | Driving (under Focus) | When Turning On | AutoAutoPark Departure |
 | App: Q-Park | Is Opened | AutoAutoPark Parking App Opened |
 
+Use the action **Run Shortcut** and pick the shortcut in it. Do not use **Open Shortcut**:
+that only shows the shortcut in the editor and sends nothing. In Dutch, "Voer opdracht
+uit" is right, and an action that reads "Open AutoAutoPark Departure" is wrong.
+
 ### Optional extra signals
 
 - **CarPlay**: Connects sends `carplay_connected`, Disconnects sends

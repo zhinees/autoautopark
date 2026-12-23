@@ -8,6 +8,7 @@ Open the AutoAutoPark state sensor and read `reason`, `evidence` and `last_error
 | Shortcut: no driver matches | Phone uses another user | Link the person to the user that is signed in on the phone. |
 | Shortcut: several vehicles match | More than one car | Add `"vehicle": "Name"` to the action data. |
 | Shortcut cannot connect | Home Assistant is not reachable away from home | Test with Wi-Fi off. Set up Home Assistant Cloud, a VPN or another secure connection. |
+| Running a shortcut by hand works, its automation does nothing | The automation opens the shortcut instead of running it | Replace "Open Shortcut" with **Run Shortcut** ("Voer opdracht uit" in Dutch). |
 | State is right, no notification | Focus or notification settings | Allow time-sensitive notifications and critical alerts for Home Assistant under Settings > Notifications. Press Test notification, with and without Driving Focus. |
 | `last_error` names a notify action | Phone was renamed or replaced | Configure > Phone, and pick the action again. |
 | Button does not open the app | Shortcut name differs | The name must be exactly "AutoAutoPark Open" plus the app name in the settings. |
