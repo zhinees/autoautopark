@@ -228,11 +228,31 @@ async def test_unreachable_phone_is_reported(hass, phone):
         await entry.runtime_data.async_test_notification()
 
 
-async def test_test_notification_is_sent_like_a_reminder(hass, phone):
+async def test_test_notification_is_sent_like_the_stop_reminder(hass, phone):
     entry = await add(hass, entry_for())
     await entry.runtime_data.async_test_notification()
-    sent = phone.calls[-1].data
-    assert sent["data"]["push"] == {"interruption-level": "time-sensitive"}
+    push = phone.calls[-1].data["data"]["push"]
+    assert push["interruption-level"] == "critical"
+    assert push["sound"] == {"name": "default", "critical": 1, "volume": 0.5}
+
+
+@pytest.mark.parametrize(
+    ("options", "level"),
+    [({}, "critical"), ({"stop_critical": False}, "time-sensitive")],
+)
+async def test_only_the_stop_reminder_is_critical(hass, phone, options, level):
+    entry = await add(hass, entry_for(**options))
+    await drive_and_park(phone)
+    assert phone.calls[-1].data["data"]["push"] == {
+        "interruption-level": "time-sensitive"
+    }
+    await phone.tap("Open Q-Park")
+    await phone.wait(3600, 600)
+    await phone.signal("driving_focus_on")
+    await phone.move(FAR)
+    assert phone.messages[-1].startswith("Vergeet")
+    assert phone.calls[-1].data["data"]["push"]["interruption-level"] == level
+    assert entry.runtime_data.last_error is None
 
 
 async def test_users_only_signal_for_themselves(hass, phone):
@@ -383,6 +403,7 @@ async def test_option_screens(hass, phone):
             "language": "en",
             "provider": "Q-Park",
             "excluded_zones": [],
+            "stop_critical": False,
         },
     }.items():
         flow = await hass.config_entries.options.async_init(entry.entry_id)

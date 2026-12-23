@@ -46,7 +46,8 @@ yourself, and note the date, iOS version and result:
 - [ ] The automations run while the iPhone is locked
 - [ ] "Get Current Location" works from an automation while locked
 - [ ] Driving Focus follows the car's Bluetooth: on when you get in, off when you leave
-- [ ] The reminder is shown during Driving Focus
+- [ ] The stop reminder, a critical alert, is shown during Driving Focus (a time-sensitive one was
+      held back on iOS 27.2, 23 December 2026)
 - [ ] The button opens the parking app, also from the lock screen
 - [ ] A normal trip gives one start and one stop reminder
 - [ ] A traffic jam and a fuel stop

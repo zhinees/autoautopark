@@ -31,6 +31,7 @@ from .const import (
     CONF_PERSON,
     CONF_PROVIDER,
     CONF_PROVIDER_URL,
+    CONF_STOP_CRITICAL,
     CONF_TRACKER,
     CONF_VEHICLE,
     CONF_ZONE_FILTER,
@@ -45,11 +46,20 @@ _LOGGER = logging.getLogger(__name__)
 
 ACTION_PREFIX = "AUTOAUTOPARK_"
 EXCLUSION_RADIUS_M = 150
-# Has to come through while Driving Focus is on.
 URGENT = {
     "push": {"interruption-level": "time-sensitive"},
     "ttl": 0,
     "priority": "high",
+}
+# The Driving Focus of iOS holds back time-sensitive notifications, and it is on when the
+# stop reminder is sent. Only critical alerts pass. They also ignore the silent switch,
+# hence the lower volume.
+CRITICAL = {
+    **URGENT,
+    "push": {
+        "interruption-level": "critical",
+        "sound": {"name": "default", "critical": 1, "volume": 0.5},
+    },
 }
 GEAR_DRIVE = {"d", "r", "drive", "reverse"}
 GEAR_PARK = {"p", "park"}
@@ -301,13 +311,17 @@ class Manager:
     def _tag(self, kind: str) -> str:
         return f"autoautopark-{kind}-{self.entry.entry_id[-8:].lower()}"
 
+    @property
+    def _stop_urgency(self) -> dict[str, Any]:
+        return CRITICAL if self.conf.get(CONF_STOP_CRITICAL, True) else URGENT
+
     async def _send_reminder(self, effect: eng.Notify) -> None:
         text = TEXTS[self.conf[CONF_LANGUAGE]]
         kind = effect.kind
         data: dict[str, Any] = {
             "tag": self._tag(kind),
             "group": "autoautopark",
-            **URGENT,
+            **(self._stop_urgency if kind == "stop" else URGENT),
         }
         answers = {
             "start": (
@@ -340,8 +354,9 @@ class Manager:
     async def async_test_notification(self) -> None:
         """Send a harmless notification."""
         text = TEXTS[self.conf[CONF_LANGUAGE]]
-        # Sent like a real reminder, so that it also shows what a Focus lets through.
-        await self._notify(text["test"], {"tag": self._tag("test"), **URGENT}, TITLE)
+        # Sent like the stop reminder, the one that has to pass the Driving Focus.
+        data = {"tag": self._tag("test"), **self._stop_urgency}
+        await self._notify(text["test"], data, TITLE)
         if self.last_error:
             raise HomeAssistantError(self.last_error)
 

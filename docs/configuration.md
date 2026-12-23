@@ -5,6 +5,9 @@ Settings > Devices & services > AutoAutoPark > **Configure**. Nothing is set in 
 ## Phone, language and parking app
 
 - **Notification action**: the phone that gets the reminders.
+- **Stop reminder as a critical alert**: on by default. It sounds at half volume, also in
+  silent mode, because the Driving Focus holds back other notifications. Start reminders
+  are never critical.
 - **Parking app**: pick one or type any name. The button starts the shortcut
   "AutoAutoPark Open <name>", so create a shortcut with that exact name.
 - **Custom address**: opens a link instead of a shortcut. Leave empty for Q-Park, which

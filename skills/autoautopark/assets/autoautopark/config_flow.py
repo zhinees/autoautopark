@@ -24,6 +24,7 @@ from .const import (
     CONF_PERSON,
     CONF_PROVIDER,
     CONF_PROVIDER_URL,
+    CONF_STOP_CRITICAL,
     CONF_TRACKER,
     CONF_VEHICLE,
     CONF_ZONE_FILTER,
@@ -191,7 +192,8 @@ class AutoAutoParkOptionsFlow(OptionsFlowWithReload):
     ) -> ConfigFlowResult:
         """Phone, language, provider and excluded zones."""
         fields = _phone_fields(self.hass) | {
-            vol.Optional(CONF_PROVIDER_URL): sel.TextSelector()
+            vol.Optional(CONF_PROVIDER_URL): sel.TextSelector(),
+            vol.Required(CONF_STOP_CRITICAL, default=True): sel.BooleanSelector(),
         }
         return self._form("phone", fields, user_input)
 

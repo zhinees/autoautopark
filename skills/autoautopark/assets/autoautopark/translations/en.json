@@ -53,10 +53,12 @@
           "language": "Notification language",
           "provider": "Parking app",
           "excluded_zones": "Never ask in these zones",
-          "provider_url": "Custom address for the Open button"
+          "provider_url": "Custom address for the Open button",
+          "stop_critical": "Stop reminder as a critical alert"
         },
         "data_description": {
-          "provider_url": "Leave empty to run the shortcut \"AutoAutoPark Open <parking app>\"."
+          "provider_url": "Leave empty to run the shortcut \"AutoAutoPark Open <parking app>\".",
+          "stop_critical": "Sounds at half volume, also in silent mode. Without this, the Driving Focus holds the stop reminder back until you have arrived."
         }
       },
       "detection": {

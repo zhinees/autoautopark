@@ -53,10 +53,12 @@
           "language": "Taal van meldingen",
           "provider": "Parkeerapp",
           "excluded_zones": "Nooit vragen in deze zones",
-          "provider_url": "Eigen adres voor de knop Open"
+          "provider_url": "Eigen adres voor de knop Open",
+          "stop_critical": "Stopmelding als kritieke melding"
         },
         "data_description": {
-          "provider_url": "Laat leeg om de opdracht \"AutoAutoPark Open <parkeerapp>\" te starten."
+          "provider_url": "Laat leeg om de opdracht \"AutoAutoPark Open <parkeerapp>\" te starten.",
+          "stop_critical": "Klinkt op half volume, ook in de stille modus. Zonder deze instelling houdt Autorijden de stopmelding tegen tot je er bent."
         }
       },
       "detection": {

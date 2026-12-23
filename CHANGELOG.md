@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 - 2026-12-23
+
+The stop reminder and the test notification are critical alerts, because the Driving Focus
+of iOS holds back time-sensitive ones. Can be switched off under Phone and places.
+
 ## 0.1.2 - 2026-12-23
 
 RDW parking zones cover the whole Netherlands instead of 40 km around home. The distance
