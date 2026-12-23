@@ -26,8 +26,9 @@ server.
 3. iOS Settings > Focus > Driving > While Driving > Activate: **When Connected to Car
    Bluetooth**. This is the most important setting. With "Automatically", iOS follows
    motion and can stop in traffic.
-4. iOS Settings > Focus > Driving > Apps: allow **Home Assistant**, and switch on
-   **Time Sensitive Notifications**.
+4. iOS Settings > Notifications > Home Assistant: switch on **Allow Notifications** and
+   **Time Sensitive Notifications**. The Driving Focus itself has no list of allowed apps
+   on recent iOS versions, only people.
 5. Switch off Wi-Fi and open the Companion App. If it does not connect, the phone cannot
    reach Home Assistant from the street. Fix that first; nothing works without it.
 
@@ -115,6 +116,10 @@ version.
 3. Press **Test notification** on the AutoAutoPark device in Home Assistant.
 4. Lock the phone and switch Driving Focus on and off in Control Center. The state must
    follow while the phone stays locked.
+5. Switch Driving Focus on, lock the phone, and press **Test notification** in Home
+   Assistant on another device. The stop reminder is sent the same way while you drive. If
+   the test only appears after you switch the Focus off, the Focus holds it back, and the
+   stop reminder will come too late. Whether iOS lets it through has not been confirmed.
 
 ## When Home Assistant is unreachable
 
