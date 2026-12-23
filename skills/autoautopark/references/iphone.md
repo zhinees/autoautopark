@@ -102,6 +102,10 @@ Use the action **Run Shortcut** and pick the shortcut in it. Do not use **Open S
 that only shows the shortcut in the editor and sends nothing. In Dutch, "Voer opdracht
 uit" is right, and an action that reads "Open AutoAutoPark Departure" is wrong.
 
+Then check two things in each automation. The action names the AutoAutoPark shortcut, not
+the automation itself, which some iOS versions also offer in the list. And the trigger
+does not say that the automation is switched off.
+
 ### Optional extra signals
 
 - **CarPlay**: Connects sends `carplay_connected`, Disconnects sends
