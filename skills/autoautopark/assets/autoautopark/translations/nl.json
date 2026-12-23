@@ -1,0 +1,220 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Deze bestuurder heeft al een auto met die naam.",
+      "no_mobile_app": "Installeer eerst de Home Assistant Companion App op de telefoon en log in."
+    },
+    "step": {
+      "user": {
+        "title": "Wie rijdt waarin?",
+        "description": "Voeg dit één keer toe per bestuurder en auto.",
+        "data": {
+          "person": "Bestuurder",
+          "device_tracker": "Locatie van de telefoon",
+          "vehicle": "Naam van de auto"
+        },
+        "data_description": {
+          "person": "De persoon moet gekoppeld zijn aan de Home Assistant-gebruiker die op de telefoon is ingelogd."
+        }
+      },
+      "phone": {
+        "title": "Telefoon en plaatsen",
+        "data": {
+          "notify_action": "Meldingsactie van deze telefoon",
+          "language": "Taal van meldingen",
+          "provider": "Parkeerapp",
+          "excluded_zones": "Nooit vragen in deze zones",
+          "zone_filter": "RDW-parkeerzones gebruiken om de vraag over te slaan"
+        },
+        "data_description": {
+          "excluded_zones": "Kies elke zone waar je nooit betaalt, zoals thuis en werk.",
+          "provider": "De knop Open start de opdracht \"AutoAutoPark Open <parkeerapp>\".",
+          "zone_filter": "Alleen Nederland. Downloadt wekelijks ongeveer 40 MB open data."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AutoAutoPark",
+        "menu_options": {
+          "phone": "Telefoon, taal en parkeerapp",
+          "detection": "Detectie",
+          "vehicle": "Autosensoren (optioneel)",
+          "zones": "Nederlandse parkeerzones (optioneel)",
+          "places": "Plekken waar nooit gevraagd wordt"
+        }
+      },
+      "phone": {
+        "title": "Telefoon en plaatsen",
+        "data": {
+          "notify_action": "Meldingsactie van deze telefoon",
+          "language": "Taal van meldingen",
+          "provider": "Parkeerapp",
+          "excluded_zones": "Nooit vragen in deze zones",
+          "provider_url": "Eigen adres voor de knop Open"
+        },
+        "data_description": {
+          "provider_url": "Laat leeg om de opdracht \"AutoAutoPark Open <parkeerapp>\" te starten."
+        }
+      },
+      "detection": {
+        "title": "Detectie",
+        "description": "Scores zijn punten uit eenvoudige regels, geen kansen.",
+        "data": {
+          "parking_confirm_s": "Wachttijd voor de vraag",
+          "departure_distance_m": "Afstand die telt als weggereden",
+          "parking_threshold": "Punten nodig voor geparkeerd",
+          "departure_threshold": "Punten nodig voor weggereden",
+          "remind_later_s": "Uitstel van \"Herinner mij later\"",
+          "remind_when_location_unknown": "Ook vragen als de locatie onbekend is",
+          "remind_stop_unanswered": "Stopherinnering ook als de startvraag niet is beantwoord",
+          "stop_when_stationary": "Stopherinnering pas tonen als de rit voorbij is",
+          "event_log": "Bewaar de laatste 50 gebeurtenissen in het geheugen voor diagnose",
+          "start_repeats": "Hoe vaak een onbeantwoorde vraag wordt herhaald",
+          "start_repeat_s": "Tijd tussen herhalingen"
+        }
+      },
+      "vehicle": {
+        "title": "Autosensoren",
+        "description": "AutoAutoPark luistert alleen mee en maakt de auto nooit wakker.",
+        "data": {
+          "gear_entity": "Versnelling (P, R, N, D)",
+          "lock_entity": "Deurslot"
+        }
+      },
+      "zones": {
+        "title": "Nederlandse parkeerzones",
+        "description": "Gebruikt open data van de RDW, wekelijks gedownload. Gemeenten kunnen te laat of onjuist publiceren: het bord op straat gaat altijd voor.",
+        "data": {
+          "zone_filter": "Vraag overslaan",
+          "zone_radius_km": "Bewaar zones binnen deze afstand van huis"
+        }
+      },
+      "places": {
+        "title": "Plekken waar nooit gevraagd wordt",
+        "description": "Vink een plek uit om daar weer gevraagd te worden.",
+        "data": {
+          "keep": "Bewaar deze plekken"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "Status",
+        "state": {
+          "idle": "Inactief",
+          "driving": "Rijdt",
+          "possible_parking": "Parkeert mogelijk",
+          "parked": "Geparkeerd",
+          "parking_suspected_active": "Geparkeerd, actie loopt waarschijnlijk",
+          "possible_departure": "Vertrekt mogelijk",
+          "departed": "Weggereden",
+          "unknown": "Onbekend"
+        }
+      },
+      "session": {
+        "name": "Parkeeractie",
+        "state": {
+          "none": "Geen",
+          "stop_reminder_open": "Stopherinnering open",
+          "unknown": "Onbekend",
+          "suspected": "Vermoedelijk gestart",
+          "user_confirmed": "Door jou bevestigd",
+          "provider_confirmed": "Door aanbieder bevestigd",
+          "declined": "Niet nodig",
+          "ended": "Beëindigd"
+        }
+      },
+      "session_started": {
+        "name": "Geparkeerd sinds"
+      },
+      "parking_zone": {
+        "name": "RDW-parkeerzone",
+        "state": {
+          "paid": "Betaald parkeren",
+          "free_now": "Nu gratis",
+          "not_in_zone": "Geen betaalde zone",
+          "unknown": "Niet bekend"
+        }
+      }
+    },
+    "button": {
+      "confirm_started": {
+        "name": "Parkeren is gestart"
+      },
+      "confirm_stopped": {
+        "name": "Parkeren is gestopt"
+      },
+      "test_notification": {
+        "name": "Testmelding"
+      },
+      "unmute": {
+        "name": "Vandaag weer vragen"
+      }
+    }
+  },
+  "exceptions": {
+    "no_driver": {
+      "message": "Geen AutoAutoPark-bestuurder gevonden. Koppel de persoon aan de Home Assistant-gebruiker die op deze telefoon is ingelogd en controleer de naam van de auto."
+    },
+    "many_drivers": {
+      "message": "Meerdere auto's komen overeen. Voeg \"vehicle\" toe aan de actiegegevens."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "nl": "Nederlands",
+        "en": "English"
+      }
+    },
+    "zone_filter": {
+      "options": {
+        "off": "Nooit (zonedata wordt niet gebruikt)",
+        "paid_hours": "In een betaalde zone, buiten betaalde tijden",
+        "paid_zones": "Ook buiten bekende betaalde zones"
+      }
+    },
+    "signal": {
+      "options": {
+        "driving_focus_on": "Driving focus on",
+        "driving_focus_off": "Driving focus off",
+        "vehicle_bluetooth_connected": "Vehicle bluetooth connected",
+        "vehicle_bluetooth_disconnected": "Vehicle bluetooth disconnected",
+        "carplay_connected": "Carplay connected",
+        "carplay_disconnected": "Carplay disconnected",
+        "vehicle_gear_drive": "Vehicle gear drive",
+        "vehicle_gear_park": "Vehicle gear park",
+        "parking_app_opened": "Parking app opened"
+      }
+    }
+  },
+  "services": {
+    "signal": {
+      "name": "Signaal melden",
+      "description": "Meldt een gebeurtenis van telefoon of auto. Bedoeld voor Apple Opdrachten.",
+      "fields": {
+        "signal": {
+          "name": "Signaal",
+          "description": "Wat er gebeurde."
+        },
+        "vehicle": {
+          "name": "Auto",
+          "description": "Naam van de auto. Alleen nodig bij meerdere auto's."
+        },
+        "driver": {
+          "name": "Bestuurder",
+          "description": "Persoon. Alleen nodig als die afwijkt van de ingelogde gebruiker."
+        }
+      }
+    },
+    "update_parking_data": {
+      "name": "Parkeerzones bijwerken",
+      "description": "Downloadt nu de parkeerdata van de RDW."
+    }
+  }
+}

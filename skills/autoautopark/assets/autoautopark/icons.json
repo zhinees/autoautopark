@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "sensor": {
+      "state": {"default": "mdi:car-connected", "state": {"parked": "mdi:car", "parking_suspected_active": "mdi:parking", "driving": "mdi:steering", "unknown": "mdi:car-off"}},
+      "session": {"default": "mdi:parking"},
+      "parking_zone": {"default": "mdi:map-marker-radius"},
+      "session_started": {"default": "mdi:clock-start"}
+    },
+    "button": {
+      "confirm_started": {"default": "mdi:play-circle"},
+      "confirm_stopped": {"default": "mdi:stop-circle"},
+      "unmute": {"default": "mdi:bell-check"},
+      "test_notification": {"default": "mdi:bell-ring"}
+    }
+  },
+  "services": {"signal": {"service": "mdi:car-connected"}, "update_parking_data": {"service": "mdi:map-clock"}}
+}

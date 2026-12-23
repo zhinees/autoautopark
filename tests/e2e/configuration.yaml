@@ -1,0 +1,24 @@
+homeassistant:
+  name: Test
+  latitude: 52.35
+  longitude: 5.20
+  time_zone: Europe/Amsterdam
+  country: NL
+  internal_url: http://127.0.0.1:8123
+api:
+auth:
+config:
+http:
+  server_host: 127.0.0.1
+mobile_app:
+notify:
+person:
+zone:
+  - name: House
+    latitude: 52.35
+    longitude: 5.20
+    radius: 100
+logger:
+  default: warning
+  logs:
+    custom_components.autoautopark: debug

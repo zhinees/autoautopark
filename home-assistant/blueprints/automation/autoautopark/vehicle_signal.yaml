@@ -1,0 +1,49 @@
+blueprint:
+  name: "AutoAutoPark: signal from any car sensor"
+  description: >
+    Reports a signal to AutoAutoPark when a car sensor changes, for cars without a gear
+    sensor in the usual P/R/N/D form. For example ignition on is "vehicle_gear_drive"
+    and ignition off is "vehicle_gear_park". Only listens; it never wakes the car.
+  domain: automation
+  input:
+    sensor:
+      name: Car sensor
+      selector:
+        entity: {}
+    drive_state:
+      name: State while driving
+      default: "on"
+      selector:
+        text: {}
+    park_state:
+      name: State while parked
+      default: "off"
+      selector:
+        text: {}
+    driver:
+      name: Driver
+      selector:
+        entity:
+          domain: person
+    vehicle:
+      name: Vehicle name in AutoAutoPark
+      selector:
+        text: {}
+mode: queued
+triggers:
+  - trigger: state
+    entity_id: !input sensor
+    from: !input park_state
+    to: !input drive_state
+    id: vehicle_gear_drive
+  - trigger: state
+    entity_id: !input sensor
+    from: !input drive_state
+    to: !input park_state
+    id: vehicle_gear_park
+actions:
+  - action: autoautopark.signal
+    data:
+      signal: "{{ trigger.id }}"
+      driver: !input driver
+      vehicle: !input vehicle

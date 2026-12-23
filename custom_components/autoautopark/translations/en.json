@@ -1,0 +1,220 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This driver already has a vehicle with that name.",
+      "no_mobile_app": "Install the Home Assistant Companion App on the phone and sign in first."
+    },
+    "step": {
+      "user": {
+        "title": "Who drives what?",
+        "description": "Add this once for every driver and vehicle.",
+        "data": {
+          "person": "Driver",
+          "device_tracker": "Phone location",
+          "vehicle": "Vehicle name"
+        },
+        "data_description": {
+          "person": "The person must be linked to the Home Assistant user that is signed in on the phone."
+        }
+      },
+      "phone": {
+        "title": "Phone and places",
+        "data": {
+          "notify_action": "Notification action of this phone",
+          "language": "Notification language",
+          "provider": "Parking app",
+          "excluded_zones": "Never ask in these zones",
+          "zone_filter": "Use RDW parking zones to skip the question"
+        },
+        "data_description": {
+          "excluded_zones": "Pick every zone where you never pay, such as home and work.",
+          "provider": "The Open button runs the shortcut \"AutoAutoPark Open <parking app>\".",
+          "zone_filter": "Netherlands only. Downloads about 40 MB of open data per week."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AutoAutoPark",
+        "menu_options": {
+          "phone": "Phone, language and parking app",
+          "detection": "Detection",
+          "vehicle": "Car sensors (optional)",
+          "zones": "Dutch parking zones (optional)",
+          "places": "Places where I am never asked"
+        }
+      },
+      "phone": {
+        "title": "Phone and places",
+        "data": {
+          "notify_action": "Notification action of this phone",
+          "language": "Notification language",
+          "provider": "Parking app",
+          "excluded_zones": "Never ask in these zones",
+          "provider_url": "Custom address for the Open button"
+        },
+        "data_description": {
+          "provider_url": "Leave empty to run the shortcut \"AutoAutoPark Open <parking app>\"."
+        }
+      },
+      "detection": {
+        "title": "Detection",
+        "description": "Scores are points from simple rules, not probabilities.",
+        "data": {
+          "parking_confirm_s": "Wait before asking",
+          "departure_distance_m": "Distance that counts as driven off",
+          "parking_threshold": "Points needed for parked",
+          "departure_threshold": "Points needed for driven off",
+          "remind_later_s": "Delay of \"Remind me later\"",
+          "remind_when_location_unknown": "Also ask when the location is unknown",
+          "remind_stop_unanswered": "Stop reminder even if the start question was not answered",
+          "stop_when_stationary": "Hold the stop reminder until the drive ends",
+          "event_log": "Keep the last 50 events in memory for diagnostics",
+          "start_repeats": "How often to repeat an unanswered question",
+          "start_repeat_s": "Time between repeats"
+        }
+      },
+      "vehicle": {
+        "title": "Car sensors",
+        "description": "AutoAutoPark only listens to these. It never wakes the car.",
+        "data": {
+          "gear_entity": "Gear (P, R, N, D)",
+          "lock_entity": "Door lock"
+        }
+      },
+      "zones": {
+        "title": "Dutch parking zones",
+        "description": "Uses RDW open data, downloaded once a week. Towns may publish late or wrong data, so the sign in the street always wins.",
+        "data": {
+          "zone_filter": "Skip the question",
+          "zone_radius_km": "Keep zones within this distance of home"
+        }
+      },
+      "places": {
+        "title": "Places where I am never asked",
+        "description": "Clear a place to be asked there again.",
+        "data": {
+          "keep": "Keep these places"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "name": "State",
+        "state": {
+          "idle": "Idle",
+          "driving": "Driving",
+          "possible_parking": "Possibly parking",
+          "parked": "Parked",
+          "parking_suspected_active": "Parked, session probably running",
+          "possible_departure": "Possibly leaving",
+          "departed": "Driven off",
+          "unknown": "Unknown"
+        }
+      },
+      "session": {
+        "name": "Parking session",
+        "state": {
+          "none": "None",
+          "stop_reminder_open": "Stop reminder open",
+          "unknown": "Unknown",
+          "suspected": "Suspected",
+          "user_confirmed": "Confirmed by you",
+          "provider_confirmed": "Confirmed by provider",
+          "declined": "Not needed",
+          "ended": "Ended"
+        }
+      },
+      "session_started": {
+        "name": "Parked since"
+      },
+      "parking_zone": {
+        "name": "RDW parking zone",
+        "state": {
+          "paid": "Paid parking",
+          "free_now": "Free now",
+          "not_in_zone": "No paid zone",
+          "unknown": "Not known"
+        }
+      }
+    },
+    "button": {
+      "confirm_started": {
+        "name": "I started parking"
+      },
+      "confirm_stopped": {
+        "name": "I stopped parking"
+      },
+      "test_notification": {
+        "name": "Test notification"
+      },
+      "unmute": {
+        "name": "Ask again today"
+      }
+    }
+  },
+  "exceptions": {
+    "no_driver": {
+      "message": "No AutoAutoPark driver matches. Link the person to the Home Assistant user that is signed in on this phone, and check the vehicle name."
+    },
+    "many_drivers": {
+      "message": "Several vehicles match. Add \"vehicle\" to the action data."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "nl": "Nederlands",
+        "en": "English"
+      }
+    },
+    "zone_filter": {
+      "options": {
+        "off": "Never (zone data is not used)",
+        "paid_hours": "In a paid zone, outside paid hours",
+        "paid_zones": "Also outside known paid zones"
+      }
+    },
+    "signal": {
+      "options": {
+        "driving_focus_on": "Driving focus on",
+        "driving_focus_off": "Driving focus off",
+        "vehicle_bluetooth_connected": "Vehicle bluetooth connected",
+        "vehicle_bluetooth_disconnected": "Vehicle bluetooth disconnected",
+        "carplay_connected": "Carplay connected",
+        "carplay_disconnected": "Carplay disconnected",
+        "vehicle_gear_drive": "Vehicle gear drive",
+        "vehicle_gear_park": "Vehicle gear park",
+        "parking_app_opened": "Parking app opened"
+      }
+    }
+  },
+  "services": {
+    "signal": {
+      "name": "Report a signal",
+      "description": "Reports a phone or car event. Meant for Apple Shortcuts.",
+      "fields": {
+        "signal": {
+          "name": "Signal",
+          "description": "What happened."
+        },
+        "vehicle": {
+          "name": "Vehicle",
+          "description": "Vehicle name. Only needed with several vehicles."
+        },
+        "driver": {
+          "name": "Driver",
+          "description": "Person. Only needed when it differs from the signed-in user."
+        }
+      }
+    },
+    "update_parking_data": {
+      "name": "Update parking zones",
+      "description": "Downloads the RDW parking data now."
+    }
+  }
+}

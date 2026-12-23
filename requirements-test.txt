@@ -1,0 +1,4 @@
+# Home Assistant and matching test tools. Needs Python 3.14.
+pytest-homeassistant-custom-component
+# The harness can pull a newer version than Home Assistant supports.
+habluetooth==7.1.2

@@ -1,0 +1,27 @@
+signal:
+  fields:
+    signal:
+      required: true
+      example: driving_focus_off
+      selector:
+        select:
+          translation_key: signal
+          options:
+            - driving_focus_on
+            - driving_focus_off
+            - vehicle_bluetooth_connected
+            - vehicle_bluetooth_disconnected
+            - carplay_connected
+            - carplay_disconnected
+            - vehicle_gear_drive
+            - vehicle_gear_park
+            - parking_app_opened
+    vehicle:
+      example: Tesla
+      selector:
+        text:
+    driver:
+      selector:
+        entity:
+          domain: person
+update_parking_data:

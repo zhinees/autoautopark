@@ -1,0 +1,13 @@
+# Example dashboard card. Replace the entity names with your own.
+type: entities
+title: AutoAutoPark
+entities:
+  - entity: sensor.my_car_state
+  - entity: sensor.my_car_parking_session
+  - entity: sensor.my_car_parked_since
+  - entity: button.my_car_i_started_parking
+  - entity: button.my_car_i_stopped_parking
+  - type: attribute
+    entity: sensor.my_car_state
+    attribute: reason
+    name: Why
