@@ -23,7 +23,6 @@ from .const import (
     CONF_PERSON,
     CONF_VEHICLE,
     CONF_ZONE_FILTER,
-    CONF_ZONE_RADIUS,
     DOMAIN,
     SERVICE_SIGNAL,
     SERVICE_UPDATE_DATA,
@@ -92,14 +91,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         return {"state": manager.engine.m.state.value} if call.return_response else None
 
     async def handle_update(call: ServiceCall) -> ServiceResponse:
-        radius = max(
-            (
-                e.options.get(CONF_ZONE_RADIUS, 40)
-                for e in hass.config_entries.async_entries(DOMAIN)
-            ),
-            default=40,
-        )
-        return {"areas": await zones.async_update(radius)}
+        return {"areas": await zones.async_update()}
 
     hass.services.async_register(
         DOMAIN,
@@ -126,10 +118,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: AutoAutoParkEntry) -> bo
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     if entry.options.get(CONF_ZONE_FILTER, "off") != "off":
-        radius = entry.options.get(CONF_ZONE_RADIUS, 40)
 
         async def refresh(_: Any = None) -> None:
-            await zones.async_ensure(radius)
+            await zones.async_ensure()
             manager.update_entities()
 
         entry.async_create_background_task(hass, refresh(), "autoautopark parking data")

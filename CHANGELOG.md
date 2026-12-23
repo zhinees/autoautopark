@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 - 2026-12-23
+
+RDW parking zones cover the whole Netherlands instead of 40 km around home. The distance
+setting is gone, and the data is downloaded again after updating.
+
 ## 0.1.1 - 2026-12-23
 
 Setup asks about RDW parking zones and suggests them in the Netherlands. A new sensor

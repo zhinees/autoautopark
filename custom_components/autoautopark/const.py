@@ -17,7 +17,6 @@ CONF_GEAR = "gear_entity"
 CONF_LOCK = "lock_entity"
 
 CONF_ZONE_FILTER = "zone_filter"
-CONF_ZONE_RADIUS = "zone_radius_km"
 CONF_EVENT_LOG = "event_log"
 
 SERVICE_SIGNAL = "signal"

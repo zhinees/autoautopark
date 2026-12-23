@@ -126,12 +126,6 @@ def test_unknown_day_names_are_never_free():
     assert z.lookup(*INSIDE, datetime(2026, 12, 23, 4))[0] is Paid.FREE_NOW
 
 
-def test_radius():
-    raw = tables([frame("WOENSDAG", 900, 1800)])
-    assert len(build_cache(raw, TODAY, (52.40, 5.20), 10)["areas"]) == 1
-    assert len(build_cache(raw, TODAY, (51.40, 5.20), 10)["areas"]) == 0
-
-
 def test_holidays_only_add_paid_time():
     assert special_days(date(2026, 4, 6)) == ["2E PAASDAG", "FEESTDAG"]
     assert special_days(date(2026, 4, 27))[0] == "KONINGSDAG"

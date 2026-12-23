@@ -33,8 +33,8 @@ Checked in December 2026.
 
 ## How it is used
 
-- Whole tables, about 40 MB, are downloaded by Home Assistant once a week and reduced to paid areas within 40 km of home
-  (adjustable). A check takes no network and reveals no place.
+- Whole tables, about 40 MB, are downloaded by Home Assistant once a week and reduced to the
+  paid areas of the whole country, about 3 MB. A check takes no network and reveals no place.
 - A position close to the edge of a zone counts as inside it.
 - Public holidays and shopping Sundays only ever add paid time, because towns differ.
 - Unclear day names, such as football evenings or typing errors, never count as free.

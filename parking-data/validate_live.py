@@ -18,6 +18,7 @@ SOURCE = Path(__file__).resolve().parent.parent / "custom_components/autoautopar
 PLACES = [
     ("Amsterdam, Dam", 52.3731, 4.8926),
     ("Utrecht, Neude", 52.0930, 5.1186),
+    ("Rotterdam, Coolsingel", 51.9225, 4.4792),
     ("Almere, Stadhuisplein", 52.3702, 5.2186),
     ("Markermeer, open water", 52.5500, 5.2300),
 ]

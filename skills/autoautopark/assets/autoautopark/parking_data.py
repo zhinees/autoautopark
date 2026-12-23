@@ -36,7 +36,7 @@ DATASETS: dict[str, tuple[str, str]] = {
         "starttimetimeframe,endtimetimeframe,claimrightpossible,farecalculationcode",
     ),
 }
-CACHE_VERSION = 1
+CACHE_VERSION = 2
 DAYS = [
     "MAANDAG",
     "DINSDAG",
@@ -113,13 +113,8 @@ def edge_distance(lat: float, lon: float, rings: list[list[Point]]) -> float:
     return 0 if inside else best
 
 
-def build_cache(
-    raw: dict[str, list[dict[str, Any]]],
-    today: date,
-    centre: tuple[float, float] | None = None,
-    radius_km: float = 40,
-) -> dict[str, Any]:
-    """Join the raw tables into a small list of paid areas around centre."""
+def build_cache(raw: dict[str, list[dict[str, Any]]], today: date) -> dict[str, Any]:
+    """Join the raw tables into a small list of the paid areas in the country."""
     day = today.strftime("%Y%m%d")
     paid_usage = {
         (str(r["areamanagerid"]), r["usageid"])
@@ -174,12 +169,6 @@ def build_cache(
         lons = [p[0] for ring in rings for p in ring]
         lats = [p[1] for ring in rings for p in ring]
         bbox = [min(lons), min(lats), max(lons), max(lats)]
-        if centre:
-            near_lat = min(max(centre[0], bbox[1]), bbox[3])
-            near_lon = min(max(centre[1], bbox[0]), bbox[2])
-            dx, dy = _offset_m(centre[0], centre[1], (near_lon, near_lat))
-            if math.hypot(dx, dy) > radius_km * 1000:
-                continue
         merged: dict[str, list[list[int]]] = {}
         for regulation in regulations.get(key, []):
             for name, spans in frames.get((key[0], regulation), {}).items():

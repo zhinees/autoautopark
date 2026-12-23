@@ -1,7 +1,7 @@
 ---
 name: autoautopark
 description: Set up and maintain Home Assistant parking reminders.
-version: 0.1.1
+version: 0.1.2
 author: AutoAutoPark contributors
 license: MIT
 platforms: [macos, linux]

@@ -88,8 +88,7 @@
         "title": "Nederlandse parkeerzones",
         "description": "Gebruikt open data van de RDW, wekelijks gedownload. Gemeenten kunnen te laat of onjuist publiceren: het bord op straat gaat altijd voor.",
         "data": {
-          "zone_filter": "Vraag overslaan",
-          "zone_radius_km": "Bewaar zones binnen deze afstand van huis"
+          "zone_filter": "Vraag overslaan"
         }
       },
       "places": {

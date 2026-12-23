@@ -88,8 +88,7 @@
         "title": "Dutch parking zones",
         "description": "Uses RDW open data, downloaded once a week. Towns may publish late or wrong data, so the sign in the street always wins.",
         "data": {
-          "zone_filter": "Skip the question",
-          "zone_radius_km": "Keep zones within this distance of home"
+          "zone_filter": "Skip the question"
         }
       },
       "places": {

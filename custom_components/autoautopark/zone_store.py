@@ -35,7 +35,7 @@ class ZoneStore:
         self._loaded = False
         self._busy = False
 
-    async def async_ensure(self, radius_km: float) -> None:
+    async def async_ensure(self) -> None:
         """Load the cache and refresh it when it is old. Never raises."""
         if not self._loaded:
             self._loaded = True
@@ -47,21 +47,18 @@ class ZoneStore:
             if age < timedelta(days=DATA_MAX_AGE_DAYS):
                 return
         try:
-            await self.async_update(radius_km)
+            await self.async_update()
         except HomeAssistantError as err:
             _LOGGER.warning("Keeping the old parking data: %s", err)
 
-    async def async_update(self, radius_km: float) -> int:
+    async def async_update(self) -> int:
         """Download all tables and rebuild the cache. Returns the number of areas."""
         if self._busy:
             raise HomeAssistantError("An update is already running")
         self._busy = True
         try:
             raw = {name: await self._fetch(name) for name in DATASETS}
-            centre = (self.hass.config.latitude, self.hass.config.longitude)
-            cache = await self.hass.async_add_executor_job(
-                build_cache, raw, date.today(), centre, radius_km
-            )
+            cache = await self.hass.async_add_executor_job(build_cache, raw, date.today())
             if not cache["areas"]:
                 raise HomeAssistantError("No paid parking areas found in the RDW data")
             await self._store.async_save(cache)

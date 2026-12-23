@@ -370,7 +370,7 @@ async def test_option_screens(hass, phone):
             "event_log": True,
         },
         "vehicle": {"gear_entity": "sensor.gear"},
-        "zones": {"zone_filter": "off", "zone_radius_km": 25},
+        "zones": {"zone_filter": "off"},
         "phone": {
             "notify_action": "mobile_app_phone",
             "language": "en",
@@ -402,7 +402,8 @@ async def test_zone_download(hass, phone, aioclient_mock):
     from .test_parking_data import frame, tables
 
     raw = tables([frame(d, 900, 1800) for d in ("MAANDAG", "DINSDAG")])
-    hass.config.latitude, hass.config.longitude = 52.35, 5.20
+    # At the other end of the country: the zones do not depend on where home is.
+    hass.config.latitude, hass.config.longitude = 50.85, 5.70
     for name, (dataset, _) in DATASETS.items():
         aioclient_mock.get(f"{BASE_URL}/{dataset}.json", json=raw[name])
     entry = await add(hass, entry_for(zone_filter="paid_hours"))
@@ -436,6 +437,29 @@ async def test_zone_download(hass, phone, aioclient_mock):
     with pytest.raises(HomeAssistantError):
         await hass.services.async_call(DOMAIN, "update_parking_data", {}, blocking=True)
     assert entry.runtime_data.zone_store.zones is zones, "old data is kept"
+
+
+async def test_data_of_an_older_version_is_replaced(
+    hass, phone, hass_storage, aioclient_mock
+):
+    """0.1.1 kept only the zones near home, so its file may not be reused."""
+    from datetime import date
+
+    from custom_components.autoautopark.parking_data import BASE_URL, DATASETS
+
+    from .test_parking_data import frame, tables
+
+    hass_storage[f"{DOMAIN}.parking_data"] = {
+        "version": 1,
+        "key": f"{DOMAIN}.parking_data",
+        "data": {"version": 1, "date": date.today().isoformat(), "areas": []},
+    }
+    raw = tables([frame("DINSDAG", 900, 1800)])
+    for name, (dataset, _) in DATASETS.items():
+        aioclient_mock.get(f"{BASE_URL}/{dataset}.json", json=raw[name])
+    entry = await add(hass, entry_for(zone_filter="paid_hours", zone_radius_km=40))
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert len(entry.runtime_data.zone_store.zones) == 1
 
 
 async def test_translations_match(hass):

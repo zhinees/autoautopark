@@ -27,7 +27,6 @@ from .const import (
     CONF_TRACKER,
     CONF_VEHICLE,
     CONF_ZONE_FILTER,
-    CONF_ZONE_RADIUS,
     CONF_ZONES,
     DOMAIN,
     PROVIDERS,
@@ -252,7 +251,6 @@ class AutoAutoParkOptionsFlow(OptionsFlowWithReload):
             vol.Required(CONF_ZONE_FILTER, default="off"): _choice(
                 ZONE_FILTERS, "zone_filter"
             ),
-            vol.Required(CONF_ZONE_RADIUS, default=40): _number(5, 400, "km"),
         }
         return self._form("zones", fields, user_input)
 
