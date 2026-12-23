@@ -112,6 +112,13 @@ class PracticeTrip:
         await self._run(self.engine.on_action(action, session_id, self._now()))
         return True
 
+    async def async_app_opened(self) -> None:
+        """Take opening the parking app as the answer to the question."""
+        session = self.engine.m.session
+        if self.running and session and session.status is eng.SessionStatus.UNKNOWN:
+            signal = eng.Signal.PARKING_APP_OPENED
+            await self._run(self.engine.on_signal(signal, self._now()))
+
     async def _run(self, effects: list[eng.Effect]) -> None:
         m = self.engine.m
         if m.session and m.session.status in eng.LIVE:

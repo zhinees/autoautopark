@@ -10,7 +10,7 @@ any other app works too.
 It only reminds. **It never starts, stops or pays for parking, and it cannot see whether
 a parking session is really running.**
 
-> Status: 0.1.4, first version. Tested with simulated trips and a pretend phone, not yet
+> Status: 0.1.5, first version. Tested with simulated trips and a pretend phone, not yet
 > on the road. See [docs/testing.md](docs/testing.md).
 
 ## What it does

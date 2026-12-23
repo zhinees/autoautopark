@@ -142,6 +142,7 @@ async def test_full_trip(hass, phone):
     ]
     assert sent["data"]["push"] == {"interruption-level": "time-sensitive"}
 
+    assert sent["data"]["url"].endswith("AutoAutoPark%20Open%20Q-Park")
     tapped = await phone.tap("Open Q-Park")
     assert tapped["uri"] == "shortcuts://run-shortcut?name=AutoAutoPark%20Open%20Q-Park"
     assert state(hass, entry).state == "parking_suspected_active"
@@ -286,6 +287,15 @@ async def test_practice_trip(hass, phone):
     assert not manager.practice.running
     assert manager.engine.m.to_dict() == before, "the real state is untouched"
     assert hass.states.get(TRACKER) is tracker
+
+    # Tapping the notification itself opens the app, which counts as an answer.
+    await press()
+    await phone.wait(15, 5)
+    assert phone.calls[-1].data["data"]["url"].startswith("shortcuts://")
+    await phone.signal("parking_app_opened")
+    await phone.wait(65, 5)
+    assert phone.messages[-1] == "Oefenrit: Vergeet je parkeeractie niet te stoppen."
+    await phone.tap("Al gestopt")
 
     # Answers that would have lasting effects do not have them here.
     for answer in ("Hier nooit meer vragen", "Vandaag niet meer"):

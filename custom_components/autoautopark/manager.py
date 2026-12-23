@@ -188,6 +188,7 @@ class Manager:
     async def async_signal(self, signal: eng.Signal) -> None:
         """Handle a signal from the phone."""
         if signal is eng.Signal.PARKING_APP_OPENED and self.practice.active:
+            await self.practice.async_app_opened()
             return  # Opened from a practice notification.
         await self._apply(signal.value, self.engine.on_signal(signal, _now()))
 
@@ -359,12 +360,16 @@ class Manager:
         }.get(kind)
         if answers:
             provider = self.conf[CONF_PROVIDER]
+            url = provider_url(provider, self.conf.get(CONF_PROVIDER_URL))
+            # Tapping the notification itself opens the parking app too, instead of
+            # Home Assistant. That sends no answer; the app automation reports it.
+            data["url"] = data["clickAction"] = url
             opener = f"{kind.upper()}_OPEN"
             data["actions"] = [
                 {
                     "action": f"{ACTION_PREFIX}{opener}_{effect.session_id}",
                     "title": text["open"].format(provider=provider),
-                    "uri": provider_url(provider, self.conf.get(CONF_PROVIDER_URL)),
+                    "uri": url,
                 }
             ] + [
                 {

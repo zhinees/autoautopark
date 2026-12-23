@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 - 2026-12-23
+
+Tapping a reminder opens the parking app instead of Home Assistant. The other answers are
+still behind a long press.
+
 ## 0.1.4 - 2026-12-23
 
 A new button, Practice trip, plays a whole trip with real notifications on the phone. The
